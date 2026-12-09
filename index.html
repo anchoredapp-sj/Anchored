@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anchored</title>
+<meta name="claude:search" content="Welcome screen for Anchored, a faith-centered social app for Christian creators, ministries and everyday believers. Visitors read a short verse, then create an account or log in with a simple form. Warm ivory, sage and gold look with a minimalist anchor-cross logo. Similar to a social app onboarding or landing screen.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ivory:#FFFEFA;--sage:#8FE0C4;--gold:#FFC243;--olive:#1E5A56;--bg:var(--ivory);--text:var(--olive);--muted:#4F7F7A;--card:#FFFFFF;--btn-text:#1B3836;--line:#D4EEE6;--glow:radial-gradient(ellipse at 50% 0%,rgba(255,194,67,.45),transparent 62%),radial-gradient(ellipse at 100% 100%,rgba(143,224,196,.55),transparent 58%);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12302E;--text:#FFFEFA;--muted:#9FD3C8;--card:#1B413E;--line:#2B5753;--glow:none}}
+:root[data-theme="dark"]{--bg:#12302E;--text:#FFFEFA;--muted:#9FD3C8;--card:#1B413E;--line:#2B5753;--glow:none}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);background-image:var(--glow);background-repeat:no-repeat;color:var(--text);font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:440px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:56px 28px 32px;text-align:center}
+.top{display:flex;flex-direction:column;align-items:center;margin-top:8vh}
+.mark{width:84px;height:84px;color:var(--text)}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:56px;letter-spacing:.01em;margin:18px 0 6px;line-height:1}
+.tag{font-size:16px;color:var(--muted);margin:0}
+.verse{margin:36px 0 0;padding:0 8px;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;line-height:1.4;color:var(--text)}
+.ref{display:block;margin-top:8px;font-family:Inter,sans-serif;font-size:13px;color:var(--muted)}
+.actions{width:100%;display:flex;flex-direction:column;gap:12px}
+button{font:inherit;cursor:pointer;border-radius:999px;padding:16px 20px;font-size:16px;font-weight:600;width:100%}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.primary{background:var(--gold);color:var(--btn-text);border:0}
+.secondary{background:transparent;color:var(--text);border:1.5px solid var(--sage)}
+.fine{font-size:12px;color:var(--muted);margin:6px 0 0}
+.sheet{position:fixed;inset:0;background:rgba(35,42,26,.55);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet.open{display:flex}
+.panel{width:100%;max-width:440px;background:var(--bg);border-radius:24px 24px 0 0;padding:28px 24px calc(28px + env(safe-area-inset-bottom,0px));text-align:left;border-top:3px solid var(--gold)}
+.panel h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;margin:0 0 16px}
+label{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+input{width:100%;font:inherit;font-size:16px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--text);margin-bottom:14px}
+.err{color:#A3412B;font-size:14px;min-height:20px;margin:0 0 8px}
+@media (prefers-color-scheme:dark){.err{color:#F0A58F}}
+.link{background:none;border:0;color:var(--muted);font-weight:500;font-size:14px;padding:10px;margin-top:4px}
+#feed{display:none;width:100%;max-width:440px;padding:24px 18px 110px;text-align:left}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.head svg{width:34px;height:34px;color:var(--text)}
+.head h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;margin:0;line-height:1.1}
+.head small{display:block;font-size:13px;color:var(--muted)}
+.daily{border-radius:22px;padding:22px;margin-bottom:18px;background:linear-gradient(135deg,var(--gold),var(--sage));color:#1B3836}
+.daily small{font-size:13px;font-weight:600}
+.daily p{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;line-height:1.3;margin:8px 0 6px;font-weight:600}
+.post{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--sage);color:#1B3836;display:flex;align-items:center;justify-content:center;font-weight:600}
+.who b{display:block;font-size:15px}.who small{font-size:12px;color:var(--muted)}
+.media{height:180px;border-radius:14px;margin-bottom:12px;background:linear-gradient(160deg,var(--gold),var(--sage))}
+.post p{margin:0 0 14px;font-size:16px;line-height:1.5}
+.bar{display:flex;gap:8px}
+.bar button{width:auto;padding:8px 14px;font-size:14px;font-weight:500;background:transparent;border:1.5px solid var(--line);color:var(--text)}
+.bar button.on{background:var(--gold);border-color:var(--gold);color:#1B3836}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:flex;background:var(--bg);border-top:1.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs button{background:none;border:0;border-radius:12px;padding:10px 4px;font-size:13px;font-weight:500;color:var(--muted);flex:1;width:auto}
+.tabs button.on{color:var(--text);font-weight:600;box-shadow:inset 0 -3px 0 var(--gold)}
+.themes{display:flex;gap:8px;margin-left:auto}
+.themes button.sw{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.themes button.sw.on{border-color:var(--text);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--text)}
+.head{flex-wrap:wrap}
+.themes{width:100%;margin:10px 0 4px;gap:12px;flex-wrap:wrap}
+.mv{width:100%;display:block;border-radius:14px;margin-bottom:12px;max-height:420px;background:#000;object-fit:contain}
+.ma{width:100%;margin-bottom:12px}
+.tabs button.plus{background:var(--gold);color:var(--btn-text);font-weight:600;border-radius:999px;flex:1.3;margin:0 4px}
+textarea{width:100%;font:inherit;font-size:16px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--text);margin-bottom:14px;min-height:96px;resize:vertical}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;display:none;z-index:6}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="32" cy="10" r="4.5"/>
+      <path d="M32 15V56"/>
+      <path d="M21 26H43"/>
+      <path d="M12 40C14 54 22 58 32 58C42 58 50 54 52 40"/>
+    </svg>
+    <h1>Anchored</h1>
+    <p class="tag">Rooted in faith. Made to share.</p>
+    <p class="verse" id="verse">“Hope is an anchor for the soul, firm and secure.”<span class="ref">Hebrews 6:19</span></p>
+  </div>
+  <div class="actions">
+    <button class="primary" id="joinBtn">Create account</button>
+    <button class="secondary" id="loginBtn">Log in</button>
+    <p class="fine">Welcome to all believers, of every age and denomination.</p>
+  </div>
+</main>
+
+<div id="feed">
+  <div class="head">
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="10" r="4.5"/><path d="M32 15V56M21 26H43M12 40C14 54 22 58 32 58C42 58 50 54 52 40"/></svg>
+    <div><h2>Anchored</h2><small id="hello"></small></div>
+    <div class="themes" role="group" aria-label="Color theme">
+      <button class="sw on" data-theme="sea" aria-label="Sunrise and Sea" style="background:linear-gradient(135deg,#FFC243 50%,#1E5A56 50%)"></button>
+      <button class="sw" data-theme="coral" aria-label="Sunshine and Coral" style="background:linear-gradient(135deg,#FFD23F 50%,#FF8A75 50%)"></button>
+      <button class="sw" data-theme="olive" aria-label="Ivory and Olive" style="background:linear-gradient(135deg,#C9A961 50%,#3F4A2E 50%)"></button>
+      <button class="sw" data-theme="night" aria-label="Night" style="background:linear-gradient(135deg,#16181D 50%,#FFC243 50%)"></button>
+      <button class="sw" data-theme="lilac" aria-label="Lavender and Gold" style="background:linear-gradient(135deg,#F2C14E 50%,#BFA8F0 50%)"></button>
+      <button class="sw" data-theme="blush" aria-label="Blush and Rose" style="background:linear-gradient(135deg,#FFB8A0 50%,#F59DB0 50%)"></button>
+      <button class="sw" data-theme="sky" aria-label="Sky and Sunshine" style="background:linear-gradient(135deg,#FFD166 50%,#8CCBF5 50%)"></button>
+      <button class="sw" data-theme="forest" aria-label="Forest and Gold" style="background:linear-gradient(135deg,#F4C430 50%,#1F4A2C 50%)"></button>
+    </div>
+  </div>
+  <div class="daily"><small>Today’s verse</small><p>God is our refuge and strength, a very present help in trouble.</p><small>Psalm 46:1</small></div>
+  <div id="posts"></div>
+  <nav class="tabs"><button class="on" data-tab="Home">Home</button><button data-tab="Discover">Discover</button><button class="plus" data-act="newpost">+ Post</button><button data-tab="Pray">Pray</button><button data-tab="Profile">Profile</button></nav>
+  <div class="toast" id="toast"></div>
+</div>
+
+<div class="sheet" id="postSheet" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="panel">
+    <h2 id="ptitle">New post</h2>
+    <label for="postText">What’s on your heart?</label>
+    <textarea id="postText"></textarea>
+    <label for="postFile">Add a photo, video, or audio (optional)</label>
+    <input id="postFile" type="file" accept="image/*,video/*,audio/*">
+    <p class="err" id="postErr" role="alert"></p>
+    <button class="primary" id="postGo">Share post</button>
+    <button class="link" id="postCancel">Cancel</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="title">
+  <div class="panel">
+    <h2 id="title">Create account</h2>
+    <div id="nameWrap"><label for="name">First name</label><input id="name" autocomplete="given-name"></div>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email">
+    <p class="err" id="err" role="alert"></p>
+    <button class="primary" id="go">Create account</button>
+    <button class="link" id="close">Cancel</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var mode='join';
+  var $=function(id){return document.getElementById(id)};
+  var sheet=$('sheet');
+  function open(m){
+    mode=m;
+    $('title').textContent=m==='join'?'Create account':'Log in';
+    $('go').textContent=m==='join'?'Create account':'Log in';
+    $('nameWrap').style.display=m==='join'?'block':'none';
+    $('err').textContent='';
+    sheet.classList.add('open');
+    setTimeout(function(){(m==='join'?$('name'):$('email')).focus()},50);
+  }
+  function close(){sheet.classList.remove('open')}
+  $('joinBtn').onclick=function(){open('join')};
+  $('loginBtn').onclick=function(){open('login')};
+  $('close').onclick=close;
+  sheet.onclick=function(e){if(e.target===sheet)close()};
+  $('go').onclick=function(){
+    var name=$('name').value.trim(),email=$('email').value.trim();
+    if(mode==='join'&&!name){$('err').textContent='Enter your first name.';return}
+    if(!/^\S+@\S+\.\S+$/.test(email)){$('err').textContent='Enter a valid email address.';return}
+    try{if(mode==='join')localStorage.setItem('anchored_name',name)}catch(e){}
+    var who=name;
+    if(mode==='login'){try{who=localStorage.getItem('anchored_name')||''}catch(e){}}
+    close();
+    $('verse').innerHTML='Welcome'+(who?', '+who.replace(/[<>&]/g,'')+'':'')+'. You’re anchored.<span class="ref">The community is coming soon.</span>';
+    document.querySelector('main').style.display='none';showFeed(who);
+  };
+  var THEMES={
+    sea:{},
+    coral:{'--bg':'#FFFAEB','--text':'#5A2F2A','--muted':'#9A6556','--card':'#FFFFFF','--line':'#FFE0C2','--gold':'#FFD23F','--sage':'#FF8A75','--btn-text':'#4A2520','--glow':'radial-gradient(ellipse at 50% 0%,rgba(255,210,63,.55),transparent 62%),radial-gradient(ellipse at 100% 100%,rgba(255,138,117,.45),transparent 58%)'},
+    olive:{'--bg':'#FAF6EC','--text':'#3F4A2E','--muted':'#6B7559','--card':'#FFFFFF','--line':'#D9D2BD','--gold':'#C9A961','--sage':'#A9B89B','--btn-text':'#3F4A2E','--glow':'radial-gradient(ellipse at 50% 0%,rgba(201,169,97,.25),transparent 60%)'},
+    night:{'--bg':'#16181D','--text':'#F5F0E1','--muted':'#A9B0A0','--card':'#20242B','--line':'#333943','--gold':'#FFC243','--sage':'#8FE0C4','--btn-text':'#1B3836','--glow':'none'},
+    lilac:{'--bg':'#FBF8FF','--text':'#3E2D5C','--muted':'#7B6A99','--card':'#FFFFFF','--line':'#E4DAF3','--gold':'#F2C14E','--sage':'#BFA8F0','--btn-text':'#2E2046','--glow':'radial-gradient(ellipse at 50% 0%,rgba(242,193,78,.40),transparent 62%),radial-gradient(ellipse at 100% 100%,rgba(191,168,240,.50),transparent 58%)'},
+    blush:{'--bg':'#FFF7F5','--text':'#6B2D3F','--muted':'#A5667A','--card':'#FFFFFF','--line':'#F9D9DE','--gold':'#FFB8A0','--sage':'#F59DB0','--btn-text':'#5A2233','--glow':'radial-gradient(ellipse at 50% 0%,rgba(255,184,160,.50),transparent 62%),radial-gradient(ellipse at 100% 100%,rgba(245,157,176,.40),transparent 58%)'},
+    sky:{'--bg':'#F7FBFF','--text':'#1F4068','--muted':'#5E7FA3','--card':'#FFFFFF','--line':'#D6E8F7','--gold':'#FFD166','--sage':'#8CCBF5','--btn-text':'#17304F','--glow':'radial-gradient(ellipse at 50% 0%,rgba(255,209,102,.45),transparent 62%),radial-gradient(ellipse at 100% 100%,rgba(140,203,245,.50),transparent 58%)'},
+    forest:{'--bg':'#F4F8EE','--text':'#1F4A2C','--muted':'#5E7F5A','--card':'#FFFFFF','--line':'#D5E5C8','--gold':'#F4C430','--sage':'#9BD18B','--btn-text':'#1A3A22','--glow':'radial-gradient(ellipse at 50% 0%,rgba(244,196,48,.35),transparent 62%),radial-gradient(ellipse at 100% 100%,rgba(155,209,139,.50),transparent 58%)'}
+  };
+  var KEYS=['--bg','--text','--muted','--card','--line','--gold','--sage','--btn-text','--glow'];
+  function applyTheme(k){
+    var t=THEMES[k]||{},s=document.documentElement.style;
+    KEYS.forEach(function(x){if(t[x])s.setProperty(x,t[x]);else s.removeProperty(x)});
+    var sw=document.querySelectorAll('.sw');for(var i=0;i<sw.length;i++)sw[i].classList.toggle('on',sw[i].dataset.theme===k);
+  }
+  function setTheme(k){applyTheme(k);try{localStorage.setItem('anchored_theme',k)}catch(e){}}
+  try{applyTheme(localStorage.getItem('anchored_theme')||'sea')}catch(e){}
+  function showFeed(who){
+    $('feed').style.display='block';
+    var ps=$('postSheet');
+    $('postCancel').onclick=function(){ps.classList.remove('open')};
+    ps.onclick=function(e){if(e.target===ps)ps.classList.remove('open')};
+    $('postGo').onclick=function(){
+      var txt=$('postText').value.trim(),f=$('postFile').files[0],err=$('postErr');
+      if(!txt&&!f){err.textContent='Write something or choose a file.';return}
+      if(f&&f.size>25*1024*1024){err.textContent='Choose a file under 25 MB.';return}
+      function add(src){
+        var m='';
+        if(src){var t=f.type.split('/')[0];m=t==='video'?'<video class="mv" src="'+src+'" controls playsinline></video>':t==='audio'?'<audio class="ma" src="'+src+'" controls></audio>':t==='image'?'<img class="mv" src="'+src+'" alt="">':''}
+        var a=document.createElement('article');a.className='post';
+        a.innerHTML='<div class="who"><span class="av"></span><div><b></b><small>Just now</small></div></div>'+m+'<p></p><div class="bar"><button data-act="like" data-n="0" data-b="Like">Like · 0</button><button data-act="save">Save</button></div>';
+        a.querySelector('.av').textContent=(who||'You').charAt(0).toUpperCase();
+        a.querySelector('b').textContent=who||'You';
+        a.querySelector('p').textContent=txt;
+        $('posts').insertBefore(a,$('posts').firstChild);
+        $('postText').value='';$('postFile').value='';err.textContent='';
+        ps.classList.remove('open');window.scrollTo(0,0);
+      }
+      if(f){var r=new FileReader();r.onload=function(){add(r.result)};r.onerror=function(){err.textContent='Could not read that file.'};r.readAsDataURL(f)}else add('');
+    };
+    $('hello').textContent=who?'Good to see you, '+who:'Good to see you';
+    var P=[{n:'Grace M.',r:'Creator',m:1,t:'Slow morning, open Bible, warm coffee. Grateful for today.',l:128,b:'Like'},
+      {n:'Hope Church Austin',r:'Ministry',t:'“The Lord is my shepherd; I shall not want.” Psalm 23:1',l:342,b:'Like'},
+      {n:'Daniel R.',r:'Prayer request',t:'Please pray for my mom’s surgery tomorrow morning.',l:56,b:'I prayed'}];
+    $('posts').innerHTML=P.map(function(p){return '<article class="post"><div class="who"><span class="av">'+p.n.charAt(0)+'</span><div><b>'+p.n+'</b><small>'+p.r+'</small></div></div>'+(p.m?'<div class="media"></div>':'')+'<p>'+p.t+'</p><div class="bar"><button data-act="like" data-n="'+p.l+'" data-b="'+p.b+'">'+p.b+' · '+p.l+'</button><button data-act="save">Save</button></div></article>'}).join('');
+    $('feed').onclick=function(e){
+      var b=e.target.closest('button');if(!b)return;
+      if(b.dataset.theme){setTheme(b.dataset.theme);return}
+      if(b.dataset.act==='newpost'){$('postSheet').classList.add('open');return}
+      if(b.dataset.act==='like'){var on=b.classList.toggle('on'),n=+b.dataset.n+(on?1:0);b.textContent=(on?(b.dataset.b==='Like'?'Liked':'Prayed'):b.dataset.b)+' · '+n}
+      else if(b.dataset.act==='save'){var s=b.classList.toggle('on');b.textContent=s?'Saved':'Save'}
+      else if(b.dataset.tab&&b.dataset.tab!=='Home'){var t=$('toast');t.textContent=b.dataset.tab+' is coming soon.';t.style.display='block';setTimeout(function(){t.style.display='none'},1800)}
+    };
+  }
+  try{var n=localStorage.getItem('anchored_name');if(n){$('loginBtn').textContent='Log in as '+n.replace(/[<>&]/g,'')}}catch(e){}
+})();
+</script>
+</body>
+</html>
